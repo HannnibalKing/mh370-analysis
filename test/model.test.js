@@ -1,0 +1,1 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {hypotheses}=require('../server');test('hypotheses are evidence-ranked and bounded',()=>{assert.ok(hypotheses.length>0);assert.ok(hypotheses.every(item=>item.confidence>=0&&item.confidence<=1));assert.equal([...hypotheses].sort((a,b)=>b.confidence-a.confidence)[0].id,'southern-arc');});
